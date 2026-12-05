@@ -1,0 +1,3 @@
+1001|Bat-Erdene|18|3.65
+1002|Nomin-Erdene|21|3.85
+1003|Temuulen|15|3.20
