@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="b2"/>
+        <attribute name="authors" value="enkhjinamartuvshin"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-08 08:01:15 PM"/>
+        <attribute name="created" value="ZW5raGppbmFtYXJ0dXZzaGluO0VOS0hKSU5TLU1BQ0JPTzsyMDI2LTEyLTA1OzExOjE2OjI3IFBNOzQzMDU="/>
+        <attribute name="edited" value="ZW5raGppbmFtYXJ0dXZzaGluO0VOS0hKSU5TLU1BQ0JPTzsyMDI2LTEyLTA4OzA4OjAxOjE1IFBNOzk7NDQyMQ=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="choice, count, maxSize, i, j, temp" type="Integer" array="False" size=""/>
+            <declare name="values" type="Integer" array="False" size=""/>
+            <assign variable="count" expression="0"/>
+            <assign variable="maxSize" expression="50"/>
+            <assign variable="choice" expression="0"/>
+            <do expression="choice != 4"/>
+            <output expression="&quot;1. Utga nemeh | 2. Erembeleh | 3. Jagsaalt | 4. Garah&quot;" newline="True"/>
+            <input variable="choice"/>
+            <if expression="choice == 1">
+                <then>
+                    <if expression="count &lt; maxSize">
+                        <then>
+                            <input variable="values[count]"/>
+                            <assign variable="count" expression="count + 1"/>
+                        </then>
+                        <else>
+                            <output expression="&quot;massiv duurlee.&quot;" newline="True"/>
+                        </else>
+                    </if>
+                </then>
+                <else>
+                    <if expression="choice == 2">
+                        <then>
+                            <for variable="i" start="0" end="count - 2" direction="inc" step="1"/>
+                            <for variable="j" start="0" end="count - 2 - i" direction="inc" step="1">
+                                <if expression="values[j] &gt; values[j + 1]">
+                                    <then>
+                                        <assign variable="temp" expression="values[j]"/>
+                                        <assign variable="values[j]" expression="values[j + 1]"/>
+                                        <assign variable="values[j + 1]" expression="temp"/>
+                                    </then>
+                                    <else/>
+                                </if>
+                            </for>
+                            <output expression="&quot;Erembeleltt amjilttai.&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="choice == 3">
+                                <then>
+                                    <for variable="i" start="0" end="count - 1" direction="inc" step="1">
+                                        <output expression="values[i]" newline="True"/>
+                                    </for>
+                                </then>
+                                <else>
+                                    <if expression="choice == 4">
+                                        <then>
+                                            <output expression="&quot;Garlaa.&quot;" newline="True"/>
+                                        </then>
+                                        <else>
+                                            <output expression="&quot;Buruu songolt!&quot;" newline="True"/>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
